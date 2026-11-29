@@ -48,13 +48,6 @@
             <a class="nav-item" href="{% url 'customer_help' %}">
                 <i class="fas fa-question-circle"></i><span>Help</span>
             </a>
-
-            <form method="post" action="{% url 'customer_logout' %}" class="logout-form">
-            {% csrf_token %}
-            <button type="submit" class="nav-item nav-item-danger">
-                <i class="fas fa-right-from-bracket"></i><span>Logout</span>
-            </button>
-        </form>
         </nav>
 
         <div class="sidebar-foot">
@@ -190,7 +183,7 @@
                 <a class="service-tile" href="{% url 'typing_editing' %}">
                     <span class="tile-icon"><i class="fas fa-keyboard"></i></span>
                     <strong>Typing</strong>
-                    <small>200 Tsh / word</small>
+                    <small>200 Tsh / page</small>
                 </a>
 
                 <a class="service-tile" href="{% url 'typing_editing' %}">

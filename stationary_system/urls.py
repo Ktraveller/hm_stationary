@@ -13,6 +13,7 @@ urlpatterns = [
     path('stationary/', login.login_page_stationary, name='login_page_stationary'),
     path('', login.login_customer, name='login_page_customer'),
     path('customer/signup/', login.signup, name='signup_customer'),
+    path('customer/signup/demo/', login.signup_demo, name='signup_customer_demo'),
     path("ping/", login.ping),
 
     # admin site
@@ -62,6 +63,7 @@ urlpatterns = [
 
     # customer site    
     path('customer/dashboard/', c_dashboard.customer_dashboard, name='customer_dashboard'),
+    path('customer/dashboard/demo/', c_dashboard.customer_dashboard_demo, name='customer_dashboard_demo'),
     path('customer/profile/', c_dashboard.profile, name='customer_profile'),
     path('customer/help/', c_dashboard.help, name='customer_help'),
     path('customer/payment/<str:activity>', c_dashboard.make_payment, name='payment'),

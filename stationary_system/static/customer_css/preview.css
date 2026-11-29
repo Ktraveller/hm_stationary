@@ -533,6 +533,23 @@
     box-shadow: 0 8px 20px rgba(1, 65, 98, 0.28);
 }
 
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+ul>li {
+    width: 100%;
+    max-height: 400px;
+    padding: 10px;
+    margin-bottom: 5px;
+    background: #0142620c;
+    border-left: 4px solid #014162;
+    overflow: hidden;
+}
+
 /* ---------- Responsive ---------- */
 @media (min-width: 768px) {
     .preview-layout {

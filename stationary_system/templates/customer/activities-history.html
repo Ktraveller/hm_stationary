@@ -34,6 +34,10 @@
             <a class="nav-item" href="{% url 'customer_dashboard' %}">
                 <i class="fas fa-home"></i><span>Home</span>
             </a>
+            
+            <a class="nav-item" href="{% url 'customer_dashboard' %}">
+                <i class="fas fa-cogs"></i><span>Services</span>
+            </a>
 
             <a class="nav-item is-active" href="{% url 'customer_activity_history' %}">
                 <i class="fas fa-history"></i><span>History</span>
@@ -43,12 +47,6 @@
                 <i class="fas fa-question-circle"></i><span>Help</span>
             </a>
 
-            <form method="post" action="{% url 'customer_logout' %}" class="logout-form">
-                {% csrf_token %}
-                <button type="submit" class="nav-item nav-item-danger">
-                    <i class="fas fa-right-from-bracket"></i><span>Logout</span>
-                </button>
-            </form>
         </nav>
 
         <div class="sidebar-foot">
@@ -85,37 +83,12 @@
 
                 <!-- Start new service dropdown -->
                 <div class="start-service" id="startService">
-                    <button class="btn btn-accent" type="button" id="startServiceBtn"
+                    <button class="btn btn-accent" type="button" onclick="window.location.href=`{% url 'customer_dashboard' %}`"
                         aria-haspopup="true" aria-expanded="false">
                         <i class="fas fa-plus"></i> Start new service
                         <i class="fas fa-chevron-down start-caret"></i>
                     </button>
 
-                    <div class="start-service-menu" id="startServiceMenu" role="menu">
-                        <a href="{% url 'printing' %}" role="menuitem">
-                            <span class="svc-icon"><i class="fas fa-print"></i></span>
-                            <span class="svc-copy">
-                                <strong>Printing</strong>
-                                <small>100 Tsh / page</small>
-                            </span>
-                        </a>
-
-                        <a href="{% url 'typing_editing' %}" role="menuitem">
-                            <span class="svc-icon"><i class="fas fa-keyboard"></i></span>
-                            <span class="svc-copy">
-                                <strong>Typing</strong>
-                                <small>200 Tsh / word</small>
-                            </span>
-                        </a>
-
-                        <a href="{% url 'typing_editing' %}" role="menuitem">
-                            <span class="svc-icon"><i class="fas fa-edit"></i></span>
-                            <span class="svc-copy">
-                                <strong>Editing</strong>
-                                <small>200 Tsh / page</small>
-                            </span>
-                        </a>
-                    </div>
                 </div>
             </section>
 

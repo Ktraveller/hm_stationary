@@ -10,7 +10,7 @@ from stationary_system.models.activity import Activity
 User = get_user_model()
 
 
-@login_required(login_url='login_page_customer') 
+@login_required(login_url='customer_dashboard_demo') 
 def customer_dashboard(request):
     # Get all user activities
     activities = Activity.objects.filter(user=request.user).order_by('-sent_date')[:10]  # Get the latest 10 activities
@@ -20,6 +20,9 @@ def customer_dashboard(request):
     })
 
 
+# Demo dashboard
+def customer_dashboard_demo(request):
+    return render(request, 'customer/dashboard_d.html')
 
 
 # more services
@@ -48,7 +51,6 @@ def profile(request):
     
 
 # help
-@login_required(login_url='login_page_customer') 
 def help(request):
     return render(request, 'customer/help.html')
 

@@ -331,9 +331,12 @@ document.addEventListener("DOMContentLoaded", function () {
     // =========================
     function updateMapButton() {
         const viewMapBtn = document.getElementById("viewMapBtn");
+        const file_attach =document.getElementById("file_attach");
+
         if (!viewMapBtn) return;
         const selected = document.querySelector('input[name="stationary_id"]:checked');
         viewMapBtn.style.display = selected ? "inline-flex" : "none";
+        file_attach.style.display = selected ? "inline-block" : "none";
     }
 
     document.querySelectorAll('input[name="stationary_id"]').forEach((radio) => {

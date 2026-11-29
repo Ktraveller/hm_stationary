@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{% static 'customer_css/wis.css' %}">
     <!-- Printing-specific styles -->
     <link rel="stylesheet" href="{% static 'customer_css/activities.css' %}">
+    <link rel="stylesheet" href="{% static 'customer_css/typing.css' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link rel="icon" href="/favicon.ico" type="image/png">
@@ -38,9 +39,9 @@
                 <i class="fas fa-home"></i><span>Home</span>
             </a>
 
-            <button class="nav-item is-active" type="button" id="openModal1">
+            <a class="nav-item is-active" href="{% url 'customer_dashboard' %}">
                 <i class="fas fa-cogs"></i><span>Services</span>
-            </button>
+            </a>
 
             <a class="nav-item" href="{% url 'customer_activity_history' %}">
                 <i class="fas fa-history"></i><span>History</span>
@@ -49,13 +50,6 @@
             <a class="nav-item" href="{% url 'customer_help' %}">
                 <i class="fas fa-question-circle"></i><span>Help</span>
             </a>
-
-            <form method="post" action="{% url 'customer_logout' %}" class="logout-form">
-                {% csrf_token %}
-                <button type="submit" class="nav-item nav-item-danger">
-                    <i class="fas fa-right-from-bracket"></i><span>Logout</span>
-                </button>
-            </form>
         </nav>
 
         <div class="sidebar-foot">
@@ -125,7 +119,7 @@
                                     data-phone="{{ station.phone }}" required>
                                 <span class="station-info">
                                     <strong>{{ station.stationary_name }}</strong>
-                                    <small><i class="fas fa-location-dot"></i> {{ area.area_name }}</small>
+                                    <small> {{ area.area_name }}</small>
                                 </span>
                                 <span class="station-radio"></span>
                             </label>
@@ -144,7 +138,7 @@
                     </section>
 
                     <!-- ---------- File attachment ---------- -->
-                    <section class="panel">
+                    <section class="panel" id="file_attach" style="display: none;">
                         <div class="section-head">
                             <div>
                                 <h2>Attach files</h2>

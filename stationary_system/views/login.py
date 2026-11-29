@@ -140,6 +140,50 @@ def signup(request):
     })
 
 
+# signup for customer in demo page
+def signup_demo(request):
+    if request.method == "POST":
+        phone = request.POST.get("phone", "").strip()
+        password = phone
+
+        phone = format_phone(phone)
+
+        # ✅ Validate phone
+        if not phone.isdigit() or len(phone) != 9:
+            return render(request, 'customer/dashboard_d.html', {
+                'error': 'Phone number must be exactly 9 digits'
+            })
+
+        # ✅ Check if already exists
+        if CustomUser.objects.filter(phone=phone).exists():
+            return render(request, 'customer/dashboard_d.html', {
+                'error': 'Phone number already registered'
+            })
+
+
+        # ✅ Create user
+        user = CustomUser.objects.create_user(
+            username=phone,   # use phone as username
+            phone=phone,
+            password=password
+        )
+
+        # ✅ Add to group
+        group = Group.objects.get(name='customer')
+        user.groups.add(group)
+
+        # ✅ Login user
+        login(request, user)
+
+        # Direct to dashboard
+        return redirect('customer_dashboard')
+
+    return render(request, 'customer/dashboard_d.html', {
+        'error': 'Invalid request'
+    })
+
+
+
 # login for customer
 def login_customer(request):
     if request.user.is_authenticated:

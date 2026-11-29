@@ -35,6 +35,10 @@
                 <i class="fas fa-home"></i><span>Home</span>
             </a>
 
+            <a class="nav-item" href="{% url 'customer_dashboard' %}">
+                <i class="fas fa-cogs"></i><span>Services</span>
+            </a>
+
             <a class="nav-item" href="{% url 'customer_activity_history' %}">
                 <i class="fas fa-history"></i><span>History</span>
             </a>
@@ -43,12 +47,6 @@
                 <i class="fas fa-question-circle"></i><span>Help</span>
             </a>
 
-            <form method="post" action="{% url 'customer_logout' %}" class="logout-form">
-                {% csrf_token %}
-                <button type="submit" class="nav-item nav-item-danger">
-                    <i class="fas fa-right-from-bracket"></i><span>Logout</span>
-                </button>
-            </form>
         </nav>
 
         <div class="sidebar-foot">

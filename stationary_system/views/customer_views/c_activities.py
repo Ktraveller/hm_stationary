@@ -201,6 +201,8 @@ def preview_activity(request, activity_id):
         activity=activity, file__isnull=False
     ).exclude(file='')
 
+    document_format = DocumentFormat.objects.filter(activity=activity)
+
     processed_files_qs = UploadedFile.objects.filter(
         activity=activity, processed_file__isnull=False
     ).exclude(processed_file='')
@@ -243,6 +245,7 @@ def preview_activity(request, activity_id):
         'activity': activity,
         'uploaded_files': uploaded_files,
         'processed_files': processed_files,
+        'document_format': document_format,
     }
     return render(request, 'customer/preview-activity.html', context)
 
