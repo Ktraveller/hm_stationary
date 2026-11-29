@@ -99,7 +99,7 @@
 
             <!-- Quick actions -->
             <section class="quick">
-                <a class="quick-tile" href="{% url 'printing' %}">
+                <a class="quick-tile" onclick="openModal()">
                     <span class="quick-icon"><i class="fas fa-print"></i></span>
                     <span class="quick-copy">
                         <strong>Print a document</strong>
@@ -108,7 +108,7 @@
                     <i class="fas fa-arrow-right quick-arrow"></i>
                 </a>
 
-                <a class="quick-tile" href="{% url 'typing_editing' %}">
+                <a class="quick-tile" onclick="openModal()">
                     <span class="quick-icon"><i class="fas fa-keyboard"></i></span>
                     <span class="quick-copy">
                         <strong>Type or edit</strong>
@@ -126,7 +126,7 @@
                         <p>Your latest print, typing and editing requests.</p>
                     </div>
 
-                    <a class="link" href="{% url 'customer_activity_history' %}">
+                    <a class="link" onclick="openModal()">
                         View all <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
