@@ -9,56 +9,56 @@ from .views.customer_views import c_dashboard, c_activities, notifications, paym
 urlpatterns = [
 
     # login 
-    path('stationary/admin/', login.login_page_admin, name='login_page_admin'),
-    path('stationary/', login.login_page_stationary, name='login_page_stationary'),
+    path('stationery/admin/', login.login_page_admin, name='login_page_admin'),
+    path('stationery/', login.login_page_stationary, name='login_page_stationary'),
     path('', login.login_customer, name='login_page_customer'),
     path('customer/signup/', login.signup, name='signup_customer'),
     path('customer/signup/demo/', login.signup_demo, name='signup_customer_demo'),
     path("ping/", login.ping),
 
     # admin site
-    path('stationary/admin/dashboard/', dashboard.admin_dashboard, name='admin_dashboard'),
-    path('stationary/admin/activities/', activities.admin_activities, name='admin_activities'),
-    path('stationary/admin/preview_activity/<str:activity_id>/', activities.preview_activity, name='admin_preview_activity'),
-    path('stationary/admin/delete_activity/<str:activity_id>/', activities.delete_activity, name='admin_delete_activity'),
-    path('stationary/admin/stationaries/', stationaries.admin_stationaries, name='admin_stationaries'),
-    path('stationary/admin/payments/', payments.payments_list, name='admin_payments'),
-    path('stationary/admin/payments-delete/', payments.delete_all_payments, name='delete_all_payments'),
+    path('stationery/admin/dashboard/', dashboard.admin_dashboard, name='admin_dashboard'),
+    path('stationery/admin/activities/', activities.admin_activities, name='admin_activities'),
+    path('stationery/admin/preview_activity/<str:activity_id>/', activities.preview_activity, name='admin_preview_activity'),
+    path('stationery/admin/delete_activity/<str:activity_id>/', activities.delete_activity, name='admin_delete_activity'),
+    path('stationery/admin/stationaries/', stationaries.admin_stationaries, name='admin_stationaries'),
+    path('stationery/admin/payments/', payments.payments_list, name='admin_payments'),
+    path('stationery/admin/payments-delete/', payments.delete_all_payments, name='delete_all_payments'),
 
 
     # other admin pages
-    path('stationary/admin/register_stationary/', stationaries.register_stationary, name='register_stationary'),
-    path('stationary/admin/save_stationary/', stationaries.save_stationary, name='save_stationary'),
-    path('stationary/admin/register_validation/', stationaries.register_validation, name='register_validation'),
+    path('stationery/admin/register_stationary/', stationaries.register_stationary, name='register_stationary'),
+    path('stationery/admin/save_stationary/', stationaries.save_stationary, name='save_stationary'),
+    path('stationery/admin/register_validation/', stationaries.register_validation, name='register_validation'),
 
-    path('stationary/admin/preview_stationary/<str:username>/', stationaries.preview_stationary, name='preview_stationary'),
-    path('stationary/admin/delete_stationary/<str:username>/', stationaries.delete_stationary, name='admin_delete_stationary'),
+    path('stationery/admin/preview_stationary/<str:username>/', stationaries.preview_stationary, name='preview_stationary'),
+    path('stationery/admin/delete_stationary/<str:username>/', stationaries.delete_stationary, name='admin_delete_stationary'),
 
-    path('stationary/admin/customers/', customers.admin_customers, name='admin_customers'),
-    path('stationary/admin/preview_customer/<int:user_id>/', customers.preview_customer, name='preview_customer'),
-    path('stationary/admin/notifications/', admin_nav_bar.admin_notifications, name='admin_notifications'),
-    path('stationary/admin/activity/mark-pending/', activities.mark_activity_pending, name='mark_pending'),
-    path('stationary/admin/activity/delete-notification/', activities.delete_notifications, name='admin_delete_notification'),
-    path('stationary/admin/user/', admin_nav_bar.admin_user, name='admin_user'),
+    path('stationery/admin/customers/', customers.admin_customers, name='admin_customers'),
+    path('stationery/admin/preview_customer/<int:user_id>/', customers.preview_customer, name='preview_customer'),
+    path('stationery/admin/notifications/', admin_nav_bar.admin_notifications, name='admin_notifications'),
+    path('stationery/admin/activity/mark-pending/', activities.mark_activity_pending, name='mark_pending'),
+    path('stationery/admin/activity/delete-notification/', activities.delete_notifications, name='admin_delete_notification'),
+    path('stationery/admin/user/', admin_nav_bar.admin_user, name='admin_user'),
 
 
     # stationary site
-    path('stationary/dashboard/', s_dashboard.stationary_dashboard, name='stationary_dashboard'),
-    path('stationary/activities/', s_activities.stationary_activities, name='stationary_activities'),
+    path('stationery/dashboard/', s_dashboard.stationary_dashboard, name='stationary_dashboard'),
+    path('stationery/activities/', s_activities.stationary_activities, name='stationary_activities'),
 
     # other stationary pages
-    path('stationary/preview_activity/<str:activity_id>/', s_activities.preview_stationary_activity, name='preview_stationary_activity'),
-    path('stationary/process_activity/<str:activity_id>/', s_activities.process_activity, name='process_activity'),
-    path('stationary/download_all_files/<str:activity_id>/', s_activities.download_all_files, name='download_all_files'),
-    path('stationary/send_costs/', s_activities.send_cost, name='send_cost'),
-    path('stationary/accept_activity/<str:activity_id>/', s_activities.accept_activity, name='accept_activity'),
-    path('stationary/decline_activity/<str:activity_id>/', s_activities.decline_activity, name='decline_activity'),
-    path('stationary/notifications/', nav_bar.notifications, name='stationary_notifications'),
-    path('stationary/user/', nav_bar.user, name='stationary_user'),
+    path('stationery/preview_activity/<str:activity_id>/', s_activities.preview_stationary_activity, name='preview_stationary_activity'),
+    path('stationery/process_activity/<str:activity_id>/', s_activities.process_activity, name='process_activity'),
+    path('stationery/download_all_files/<str:activity_id>/', s_activities.download_all_files, name='download_all_files'),
+    path('stationery/send_costs/', s_activities.send_cost, name='send_cost'),
+    path('stationery/accept_activity/<str:activity_id>/', s_activities.accept_activity, name='accept_activity'),
+    path('stationery/decline_activity/<str:activity_id>/', s_activities.decline_activity, name='decline_activity'),
+    path('stationery/notifications/', nav_bar.notifications, name='stationary_notifications'),
+    path('stationery/user/', nav_bar.user, name='stationary_user'),
     
     # payments
-    path('stationary/payments/', s_payments.payments_list, name='stationary_payments'),
-    path('stationary/payments-delete/', s_payments.delete_all_payments, name='stationary_delete_all_payments'),
+    path('stationery/payments/', s_payments.payments_list, name='stationary_payments'),
+    path('stationery/payments-delete/', s_payments.delete_all_payments, name='stationary_delete_all_payments'),
 
 
     # customer site    
@@ -90,7 +90,7 @@ urlpatterns = [
     
     # logout
     path('logout/', login.stationary_logout, name='stationary_logout'),
-    path('stationary/admin/logout/', login.admin_logout, name='admin_logout'),
+    path('stationery/admin/logout/', login.admin_logout, name='admin_logout'),
     path('customer/logout/', login.customer_logout, name='customer_logout'),
     path('change-password/', login.change_password, name='change_password'),
 

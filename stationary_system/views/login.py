@@ -157,7 +157,7 @@ def signup_demo(request):
         # ✅ Check if already exists
         if CustomUser.objects.filter(phone=phone).exists():
             return render(request, 'customer/dashboard_d.html', {
-                'error': 'Phone number already registered'
+                'error': 'Phone number already registered - use it to Login'
             })
 
 

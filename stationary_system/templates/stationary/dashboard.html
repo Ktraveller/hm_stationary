@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Wis Stationary | Dashboard</title>
+    <title>We Stationeries | Dashboard</title>
 
     <link rel="stylesheet" href="{% static 'stationary_css/stationary.css' %}">
     <link rel="stylesheet" href="{% static 'stationary_css/sdashboard.css' %}">
@@ -46,7 +46,7 @@
         </nav>
 
         <div class="sidebar-foot">
-            <p><i class="fas fa-circle-check"></i> Wis Stationary</p>
+            <p><i class="fas fa-circle-check"></i> We Stationeries</p>
         </div>
     </aside>
 
@@ -96,7 +96,7 @@
                                 <span class="user-avatar"><i class="fas fa-user-circle"></i></span>
                                 <div class="user-head-copy">
                                     <strong>{{ user.email }}</strong>
-                                    <small>Wis Stationary · partner</small>
+                                    <small>We Stationeries · partner</small>
                                 </div>
                             </div>
 
@@ -134,7 +134,7 @@
             <section class="hero">
                 <div class="hero-text">
                     <span class="hero-pill">
-                        <i class="fas fa-store"></i> Stationary dashboard
+                        <i class="fas fa-store"></i> Stationery dashboard
                     </span>
                     <h1>Welcome back, {{ request.user.stationaryprofile.stationary_name|default:"Partner" }}</h1>
                     <p>Here's a quick look at your business performance today.</p>

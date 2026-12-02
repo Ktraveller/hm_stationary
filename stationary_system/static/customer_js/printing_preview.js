@@ -369,7 +369,7 @@ const noResultMsg = document.getElementById("noStationaryResult");
 if (stationarySearch) {
     stationarySearch.addEventListener("input", function () {
         const query = this.value.toLowerCase().trim();
-        const items = document.querySelectorAll(".stationary-list-25 .option-25-1");
+        const items = document.querySelectorAll(".stationary-list-25 .station-option");
         let visibleCount = 0;
 
         items.forEach((item) => {
