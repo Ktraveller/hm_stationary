@@ -326,16 +326,68 @@
                 </button>
             </form>
 
+            <p class="modal-switch" style="font-weight: bold;"><button type="button" onclick="resetPassword()">Reset password</button></p>
+
             <p class="modal-switch">
                 No account yet? <button type="button" onclick="switchToSignup()">Sign up</button>
             </p>
+
         </div>
     </div>
+
+    <!-- Reset password modal -->
+    <div class="modal" id="resetModal" aria-hidden="true">
+        <div class="modal-backdrop" onclick="closeModal()"></div>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <div class="modal-head">
+                <h3 id="loginTitle">Reset your password</h3>
+                <button type="button" class="icon-btn" onclick="closeModal()" aria-label="Close">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+
+            <p class="modal-sub">Enter your phone number</p>
+
+            <form id="resetForm" method="post" action="{% url 'reset_customer_password' %}">
+                {% csrf_token %}
+
+                <div class="input-wrap">
+                    <i class="fas fa-phone"></i>
+                    <input type="number" name="phone" id="resetPhone"
+                        placeholder="Phone (e.g. 712345678)" required autocomplete="tel">
+                </div>
+
+                <button type="submit" id="login_10" class="btn btn-primary btn-block">
+                    Send password (WhatsApp)
+                </button>
+            </form>
+
+            <p class="modal-switch">
+                No account yet? <button type="button" onclick="switchToSignup()">Sign up</button>
+            </p>
+
+        </div>
+    </div>
+
+
+    {% if password %}
+        <script>
+            window.location.href="https://wa.me/255{{ phone }}?text=Welcome westationeries your new password: {{ password }}";
+        </script>
+    {% endif %}
+
+    {% if phone_notexist %}
+        <script>
+            window.alert("Phone number not exist, make sure you write valid phone number and not start with 0 e.g 622..")
+        </script>
+    {% endif %}
+
 
     <!-- ================= SIGNUP MODAL ================= -->
     <div class="modal" id="signupModal" aria-hidden="true">
         <div class="modal-backdrop" onclick="closeModal()"></div>
-        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+        <div class="modal-box" 
+role="dialog" aria-modal="true" aria-labelledby="signupTitle">
             <div class="modal-head">
                 <h3 id="signupTitle">Create your account</h3>
                 <button type="button" class="icon-btn" onclick="closeModal()" aria-label="Close">
@@ -406,9 +458,15 @@
             document.body.style.overflow = "hidden";
         }
 
+        function resetPassword() {
+            document.getElementById("resetModal").style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+
         function closeModal() {
             document.getElementById("loginModal").style.display = "none";
             document.getElementById("signupModal").style.display = "none";
+            document.getElementById("resetModal").style.display = "none";
             document.body.style.overflow = "";
         }
 

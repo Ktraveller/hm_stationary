@@ -33,6 +33,14 @@ class DeletePendingActivityTests(TestCase):
 
 
 class PublicSeoEndpointTests(TestCase):
+    def test_public_homepage_is_the_upload_wizard(self):
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Upload your document")
+        self.assertContains(response, "Choose document")
+        self.assertNotContains(response, "Create your account")
+
     def test_favicon_url_serves_stationary_png(self):
         response = self.client.get("/favicon.ico")
 

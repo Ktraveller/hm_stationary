@@ -1,0 +1,273 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>We Stationeries | Upload a document</title>
+    <meta name="description" content="Upload a document, choose printing, typing or editing, select a stationery, and submit in minutes.">
+    <link rel="canonical" href="https://wis-stationary.onrender.com/">
+    <link rel="stylesheet" href="{% static 'customer_css/quick.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">
+            <img src="{% static 'icons/stationary1.png' %}" alt="">
+            <span><strong>We</strong> Stationeries</span>
+        </a>
+        <nav>
+            {% if request.user.is_authenticated %}
+            <a href="{% url 'customer_activity_history' %}" class="header-link">My activities</a>
+            {% else %}
+            <a href="{% url 'customer_phone_login' %}" class="header-link">My activities</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="quick-page">
+        <section class="upload-card">
+            <div class="progress" aria-label="Submission progress">
+                <span class="step-dot active" data-step-dot="1">1</span>
+                <span class="step-line"></span>
+                <span class="step-dot" data-step-dot="2">2</span>
+                <span class="step-line"></span>
+                <span class="step-dot" data-step-dot="3">3</span>
+                <span class="step-line"></span>
+                <span class="step-dot" data-step-dot="4">4</span>
+            </div>
+
+            <form id="quickForm" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="wizard-step active" data-step="1">
+                    <span class="eyebrow">Step 1 of 4</span>
+                    <h1>Upload your document</h1>
+                    <p class="lead">Choose a file or drag it here. You can attach more than one.</p>
+
+                    <label class="dropzone" id="dropzone">
+                        <input type="file" name="files" id="fileInput" multiple
+                               accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt">
+                        <span class="drop-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                        <strong>Choose document</strong>
+                        <small>PDF, Word, images or text</small>
+                    </label>
+                    <div class="file-list" id="fileList"></div>
+
+                    <button type="button" class="primary-button full" id="toActivity" disabled>
+                        Continue <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="wizard-step" data-step="2">
+                    <span class="eyebrow">Step 2 of 4</span>
+                    <h1>What do you need?</h1>
+                    <p class="lead">Choose the service you want us to complete.</p>
+
+                    <div class="choice-grid">
+                        <label class="choice-card">
+                            <input type="radio" name="activity_type" value="printing">
+                            <span class="choice-icon"><i class="fa-solid fa-print"></i></span>
+                            <strong>Printing</strong>
+                            <small>Print a document</small>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="activity_type" value="typing">
+                            <span class="choice-icon"><i class="fa-solid fa-keyboard"></i></span>
+                            <strong>Typing</strong>
+                            <small>Type a document</small>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="activity_type" value="editing">
+                            <span class="choice-icon"><i class="fa-solid fa-pen-ruler"></i></span>
+                            <strong>Editing</strong>
+                            <small>Improve a document</small>
+                        </label>
+                    </div>
+
+                    <div class="button-row">
+                        <button type="button" class="secondary-button" data-back="1">Back</button>
+                        <button type="button" class="primary-button" id="toFormat" disabled>
+                            Continue <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="wizard-step" data-step="3">
+                    <span class="eyebrow">Step 3 of 4</span>
+                    <h1>Document format</h1>
+                    <p class="lead">Set the format you prefer. These options are optional.</p>
+
+                    <div class="format-grid">
+                        <label class="field">
+                            <span>Font family</span>
+                            <select name="font_family">
+                                <option>Times New Roman</option>
+                                <option>Arial</option>
+                                <option>Calibri</option>
+                                <option>Tahoma</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>Font size</span>
+                            <select name="font_size">
+                                <option>8</option><option>9</option><option>10</option>
+                                <option selected>12</option><option>14</option><option>16</option>
+                                <option>18</option><option>20</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <fieldset class="alignment-field">
+                        <legend>Alignment</legend>
+                        <div class="alignment-grid">
+                            <label title="Align left"><input type="radio" name="text_alignment" value="Left" checked><i class="fa-solid fa-align-left"></i></label>
+                            <label title="Align center"><input type="radio" name="text_alignment" value="Center"><i class="fa-solid fa-align-center"></i></label>
+                            <label title="Align right"><input type="radio" name="text_alignment" value="Right"><i class="fa-solid fa-align-right"></i></label>
+                            <label title="Justify"><input type="radio" name="text_alignment" value="Justified"><i class="fa-solid fa-align-justify"></i></label>
+                        </div>
+                    </fieldset>
+
+                    <label class="field">
+                        <span>Additional instructions</span>
+                        <textarea name="other_details" rows="3" placeholder="Examples: print two copies, bold headings, remove extra pages..."></textarea>
+                    </label>
+
+                    <div class="button-row">
+                        <button type="button" class="secondary-button" data-back="2">Back</button>
+                        <button type="button" class="primary-button" id="toStation">
+                            Continue <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="wizard-step" data-step="4">
+                    <span class="eyebrow">Step 4 of 4</span>
+                    <h1>Choose stationery &amp; submit</h1>
+                    <p class="lead">Select where you will collect the finished document.</p>
+
+                    <div class="station-list">
+                        {% for station in stations %}
+                        <label class="station-card">
+                            <input type="radio" name="stationary_id" value="{{ station.id }}" required>
+                            <span class="station-icon"><i class="fa-solid fa-shop"></i></span>
+                            <span class="station-copy">
+                                <strong>{{ station.stationary_name }}</strong>
+                                <small>{{ station.activities.count }} active activities</small>
+                            </span>
+                            <i class="fa-solid fa-circle-check station-check"></i>
+                        </label>
+                        {% empty %}
+                        <p class="empty-state">No stationery is available right now.</p>
+                        {% endfor %}
+                    </div>
+
+                    {% if not request.user.is_authenticated %}
+                    <div class="field phone-field">
+                        <span>WhatsApp number</span>
+                        <div class="phone-input">
+                            <span>+255</span>
+                            <input type="tel" name="phone" id="phoneInput"
+                                   inputmode="numeric" autocomplete="tel"
+                                   placeholder="712345678" pattern="[0-9]{9,10}" required>
+                        </div>
+                        <small>This creates your account automatically. Next time, login with this number only.</small>
+                    </div>
+                    {% endif %}
+
+                    <div id="submitError" class="submit-error" hidden></div>
+                    <div class="button-row">
+                        <button type="button" class="secondary-button" data-back="3">Back</button>
+                        <button type="submit" class="primary-button" id="submitButton">
+                            <i class="fa-solid fa-paper-plane"></i> Submit activity
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("quickForm");
+        const fileInput = document.getElementById("fileInput");
+        const fileList = document.getElementById("fileList");
+        const submitError = document.getElementById("submitError");
+
+        function showStep(step) {
+            document.querySelectorAll(".wizard-step").forEach(el => el.classList.toggle("active", Number(el.dataset.step) === step));
+            document.querySelectorAll("[data-step-dot]").forEach(el => {
+                const dot = Number(el.dataset.stepDot);
+                el.classList.toggle("active", dot === step);
+                el.classList.toggle("done", dot < step);
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderFiles(files) {
+            fileList.innerHTML = "";
+            Array.from(files).forEach(file => {
+                const item = document.createElement("div");
+                item.className = "file-row";
+                item.innerHTML = `<i class="fa-solid fa-file-lines"></i><span><strong>${file.name}</strong><small>${(file.size / 1024).toFixed(1)} KB</small></span><i class="fa-solid fa-circle-check"></i>`;
+                fileList.appendChild(item);
+            });
+            document.getElementById("toActivity").disabled = files.length === 0;
+        }
+
+        fileInput.addEventListener("change", () => renderFiles(fileInput.files));
+
+        ["dragenter", "dragover"].forEach(eventName => {
+            document.getElementById("dropzone").addEventListener(eventName, event => {
+                event.preventDefault();
+                event.currentTarget.classList.add("dragging");
+            });
+        });
+        ["dragleave", "drop"].forEach(eventName => {
+            document.getElementById("dropzone").addEventListener(eventName, event => {
+                event.preventDefault();
+                event.currentTarget.classList.remove("dragging");
+            });
+        });
+
+        document.getElementById("dropzone").addEventListener("drop", event => {
+            fileInput.files = event.dataTransfer.files;
+            renderFiles(fileInput.files);
+        });
+
+        document.querySelectorAll("[name='activity_type']").forEach(input => {
+            input.addEventListener("change", () => { document.getElementById("toFormat").disabled = false; });
+        });
+
+        document.getElementById("toActivity").addEventListener("click", () => showStep(2));
+        document.getElementById("toFormat").addEventListener("click", () => showStep(3));
+        document.getElementById("toStation").addEventListener("click", () => showStep(4));
+        document.querySelectorAll("[data-back]").forEach(button => {
+            button.addEventListener("click", () => showStep(Number(button.dataset.back)));
+        });
+
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            submitError.hidden = true;
+            const submitButton = document.getElementById("submitButton");
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+
+            try {
+                const response = await fetch(window.location.href, {
+                    method: "POST",
+                    body: new FormData(form),
+                    headers: { "X-CSRFToken": form.querySelector("[name=csrfmiddlewaretoken]").value }
+                });
+                const data = await response.json();
+                if (!response.ok || !data.success) throw new Error(data.error || "Could not submit your activity.");
+                window.location.href = data.next_url;
+            } catch (error) {
+                submitError.textContent = error.message;
+                submitError.hidden = false;
+                submitButton.disabled = false;
+                submitButton.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit activity';
+            }
+        });
+    </script>
+</body>
+</html>

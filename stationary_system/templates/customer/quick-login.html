@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>We Stationeries | My activities</title>
+    <link rel="stylesheet" href="{% static 'customer_css/quick.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <main class="login-page">
+        <a class="brand login-brand" href="/">
+            <img src="{% static 'icons/stationary1.png' %}" alt="">
+            <span><strong>We</strong> Stationeries</span>
+        </a>
+        <form class="login-card" id="phoneLogin">
+            {% csrf_token %}
+            <span class="eyebrow">Customer login</span>
+            <h1>View your activities</h1>
+            <p class="lead">Enter the WhatsApp number you used for your request.</p>
+            <label class="field phone-field">
+                <span>Phone number</span>
+                <div class="phone-input">
+                    <span>+255</span>
+                    <input type="tel" name="phone" inputmode="numeric" placeholder="712345678" required>
+                </div>
+            </label>
+            <div id="loginError" class="submit-error" hidden></div>
+            <button type="submit" class="primary-button full">Continue <i class="fa-solid fa-arrow-right"></i></button>
+            <a class="back-link" href="/">Upload a new document</a>
+        </form>
+    </main>
+    <script>
+        const form = document.getElementById("phoneLogin");
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            const error = document.getElementById("loginError");
+            error.hidden = true;
+            const response = await fetch("", {
+                method: "POST",
+                body: new FormData(form),
+                headers: { "X-CSRFToken": form.querySelector("[name=csrfmiddlewaretoken]").value }
+            });
+            const data = await response.json();
+            if (!response.ok || data.status !== "success") {
+                error.textContent = data.message || "Phone number not found.";
+                error.hidden = false;
+                return;
+            }
+            window.location.href = data.redirect;
+        });
+    </script>
+</body>
+</html>

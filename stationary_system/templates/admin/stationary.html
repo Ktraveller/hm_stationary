@@ -246,6 +246,17 @@
                             </form>
                         </div>
 
+                        <div class="delete-button-8">
+                            <form action="{% url 'reset_password_stationery'%}" method="POST">
+                                <input type="text" name="stationery_id" value="{{ user.username }}" style="display: none;">
+                                {% csrf_token %}
+                                <button type="submit" class="delete-8"
+                                    onclick="return confirm('Are you sure you want to reset stationery password?');">
+                                    Reset password
+                                </button>
+                            </form>
+                        </div>
+
                         <div class="close-button-5">
                             <a href="{% url 'admin_stationaries' %}">
                                 <button type="button">Close</button>
@@ -259,6 +270,9 @@
         </div>
 
     </div>
+        {% if success %}
+            <script>window.alert('Password reset successfull!');</script>
+        {% endif %}
     <script>
         var c = document.getElementById('nav_bar');
         var b1 = document.getElementById('button1');

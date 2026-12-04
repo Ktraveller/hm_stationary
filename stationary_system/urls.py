@@ -11,9 +11,12 @@ urlpatterns = [
     # login 
     path('stationery/admin/', login.login_page_admin, name='login_page_admin'),
     path('stationery/', login.login_page_stationary, name='login_page_stationary'),
-    path('', login.login_customer, name='login_page_customer'),
+    path('', c_dashboard.quick_customer_home, name='login_page_customer'),
+    path('customer/login/', login.login_customer, name='customer_phone_login'),
     path('customer/signup/', login.signup, name='signup_customer'),
     path('customer/signup/demo/', login.signup_demo, name='signup_customer_demo'),
+    path('customer/reset/', login.reset_password, name='reset_customer_password'),
+    path('stationery/reset/', login.reset_password_stationery, name='reset_password_stationery'),
     path("ping/", login.ping),
 
     # admin site

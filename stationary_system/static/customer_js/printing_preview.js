@@ -203,7 +203,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 // Name
                 const name = document.createElement("div");
-                name.className = "file-name";
+                name.className = "fildocument.getElementById("resetModal").style.display = "flex";e-name";
                 name.textContent = file.name;
                 name.title = file.name;
                 preview.appendChild(name);
@@ -347,7 +347,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     updateMapButton();
 });
-
+document.getElementById("resetModal").style.display = "flex";
 // =========================
 // PAGE LOADER
 // =========================

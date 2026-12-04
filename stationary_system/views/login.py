@@ -19,6 +19,13 @@ from django.urls import reverse
 User = get_user_model()
 from django.views.decorators.csrf import csrf_exempt
 
+from stationary_system.models.stationary import StationaryProfile
+from django.contrib import messages
+from django.contrib.auth.hashers import make_password
+from django.shortcuts import render, get_object_or_404
+from django.shortcuts import get_object_or_404, redirect
+
+
 
 CustomUser = get_user_model()
 
@@ -184,6 +191,34 @@ def signup_demo(request):
 
 
 
+# Password reset
+def reset_password(request):
+    if request.method == "POST":
+        phone = request.POST.get("phone", "").strip()
+
+        phone = format_phone(phone)
+
+        # ✅ Check if already exists
+        if CustomUser.objects.filter(phone=phone).exists():
+
+            user = CustomUser.objects.get(phone=phone)
+            password = phone[:4]
+            user.set_password(password)
+            user.save()
+
+            return render(request, 'customer/login_customer.html', {
+                'phone': phone,
+                'password': phone[:4]
+            })
+            
+        else:
+            return render(request, 'customer/login_customer.html', {
+                'phone_notexist': "yes"
+            })
+
+
+        
+
 # login for customer
 def login_customer(request):
     if request.user.is_authenticated:
@@ -191,7 +226,6 @@ def login_customer(request):
 
     if request.method == "POST":
         phone = request.POST.get("phone", "").strip()
-        password = request.POST.get("password", "").strip()
 
         phone = format_phone(phone)
 
@@ -209,23 +243,14 @@ def login_customer(request):
                 "status": "error",
                 "message": "Invalid phone or password"
             })
-
-        user = authenticate(request, username=user_obj.username, password=password)
-
-        if user:
-            login(request, user)
-            return JsonResponse({
-                "status": "success",
-                "message": "Login successful!",
-                "redirect": reverse('customer_dashboard')
-            })
-
+        login(request, user_obj, backend='django.contrib.auth.backends.ModelBackend')
         return JsonResponse({
-            "status": "error",
-            "message": "Invalid phone or password"
+            "status": "success",
+            "message": "Login successful!",
+            "redirect": reverse('customer_dashboard')
         })
 
-    return render(request, "customer/login_customer.html")
+    return render(request, "customer/quick-login.html")
 
 
 
@@ -269,6 +294,23 @@ def change_password(request):
         "status": "error",
         "message": "Invalid request"
     })
+
+
+def reset_password_stationery(request):
+    if request.method == "POST":
+        stationary = request.POST.get("stationery_id", "").strip()
+
+        stationary_profile = get_object_or_404(User, username=stationary)
+        profile = get_object_or_404(StationaryProfile, user=stationary_profile)
+
+        stationary_profile.set_password(stationary)
+        stationary_profile.save()
+
+        return render(request, 'admin/stationary.html', { 
+            'success': 'yes', 
+            "user": stationary_profile,
+            "profile": profile 
+        })
 
 
 
