@@ -263,6 +263,9 @@ def delete_pending_activity(request, activity_id):
                 status__in=['pending', 'waiting', 'completed', 'declined']
             )
 
+            # Notification
+            notification = Notification.objects.filter(activity=activity)
+
             uploaded_files = UploadedFile.objects.filter(activity=activity)
 
             for f in uploaded_files:
@@ -273,6 +276,8 @@ def delete_pending_activity(request, activity_id):
                 f.delete()
 
             activity.delete()
+            if notification:
+                notification.delete()
             return redirect('customer_activity_history')
 
         except Exception as e:

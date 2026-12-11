@@ -24,8 +24,8 @@ document.addEventListener("DOMContentLoaded", function () {
     let selectedFiles = [];
     let redirectUrl = "";
 
-    const MAX_FILES = 5;
-    const MAX_FILE_SIZE = 5 * 1024 * 1024;
+    const MAX_FILES = 20;
+    const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
     const ALLOWED_TYPES = [
         "image/jpeg",
@@ -163,7 +163,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 if (file.size > MAX_FILE_SIZE) {
-                    return showMessage("❌ Error", `${file.name} exceeds 5MB limit.`);
+                    return showMessage("❌ Error", `${file.name} exceeds 20MB limit.`);
                 }
 
                 if (!ALLOWED_TYPES.includes(file.type)) {
@@ -203,7 +203,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 // Name
                 const name = document.createElement("div");
-                name.className = "fildocument.getElementById("resetModal").style.display = "flex";e-name";
+                name.className = "file-name";
                 name.textContent = file.name;
                 name.title = file.name;
                 preview.appendChild(name);
@@ -347,7 +347,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     updateMapButton();
 });
-document.getElementById("resetModal").style.display = "flex";
+
 // =========================
 // PAGE LOADER
 // =========================

@@ -241,7 +241,7 @@ def login_customer(request):
         except CustomUser.DoesNotExist:
             return JsonResponse({
                 "status": "error",
-                "message": "Invalid phone or password"
+                "message": "Invalid phone"
             })
         login(request, user_obj, backend='django.contrib.auth.backends.ModelBackend')
         return JsonResponse({
