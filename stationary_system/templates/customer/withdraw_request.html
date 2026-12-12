@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>We Stationeries | Withdraw request</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'errors.css' %}">
+    <link rel="icon" href="/favicon.ico" type="image/png">
+
+    <style>
+        * {
+            font-size: 12px;
+        }
+        .error-code {
+            font-size: 18px;
+        }
+        .error-title {
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body class="error-body error-body--400">
+
+    {% if amount < 1000 %}
+        <script>
+            window.alert("Amount for withdraw not valid! \n\nValid amount is 1000Tsh and above continue to use our service to earn more! \n\n Thanks for using our service")
+            window.location.href=`{% url 'customer_dashboard' %}`
+        </script>
+    {% endif %}
+
+    <div class="error-wrap">
+        <div class="error-card">
+            <div class="error-badge">
+                <span class="error-icon"><i class="fas fa-triangle-exclamation"></i></span>
+                <span class="error-code">Request sent successfully</span>
+            </div>
+
+            <h1 class="error-title">Wait for admin to review your informations</h1>
+            <p class="error-desc">
+                After review this amount <span style="font-weight: bold; font-size: 15px;">{{ amount }}Tsh</span> is sent to your phone 
+                <span style="font-weight: bold; font-size: 15px;">0{{ request.user }}</span>  and you will notified via whatsApp,  
+                Thank's for using our website.
+            </p>
+
+            <div class="error-actions">
+                <a class="btn btn-primary" href="{% url 'customer_dashboard' %}">
+                    <i class="fas fa-home"></i> Go to dashboard
+                </a>
+            </div>
+
+            <div class="error-links">
+                <span>Or</span>
+                <a href="{% url 'customer_help' %}"><i class="fas fa-question-circle"></i> Get help</a>
+                <a href="mailto:wisstationary@gmail.com"><i class="fas fa-envelope"></i> Email support</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -12,6 +12,8 @@ from stationary_system.models.stationary import StationaryProfile
 from stationary_system.models.activity import Activity
 from stationary_system.models.activity import DocumentFormat
 from stationary_system.models.uploaded import UploadedFile
+from stationary_system.models.payments import CustomerEarns
+from django.db.models import Sum
 
 User = get_user_model()
 
@@ -110,8 +112,16 @@ def customer_dashboard(request):
     # Get all user activities
     activities = Activity.objects.filter(user=request.user).order_by('-sent_date')[:10]  # Get the latest 10 activities
 
+    # Give customer total earnings
+    customer_earn = CustomerEarns.objects.filter(user=request.user).aggregate(
+        total_amount=Sum('amount')
+    )
+
+    amount = customer_earn['total_amount'] or 0
+           
     return render(request, 'customer/dashboard.html', {
-        'activities': activities
+        'activities': activities,
+        'amount': amount
     })
 
 
@@ -131,6 +141,17 @@ def more_services(request):
 def make_payment(request, activity):
     activity = get_object_or_404(Activity, activity_id=activity, user=request.user)
     return render(request, 'customer/payment.html', {'activity': activity})
+
+
+# Withdraw request
+@login_required(login_url='login_page_customer') 
+def withdraw_request(request):
+    customer_earn = CustomerEarns.objects.filter(user=request.user).aggregate(
+        total_amount=Sum('amount')
+    )
+
+    amount = customer_earn['total_amount'] or 0
+    return render(request, 'customer/withdraw_request.html', { 'amount': amount })
 
 
 

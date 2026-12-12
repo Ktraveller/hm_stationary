@@ -76,8 +76,16 @@
             <!-- Hero -->
             <section class="hero">
                 <div class="hero-text">
-                    <h1>Welcome back<span class="wave">👋</span></h1>
+                    <h1>Welcome back,</h1>
                     <p>Send your documents now — pick up your hard copy in minutes.</p>
+
+                    <br>
+                    <p>Print and earn</p>
+
+                    <button type="button" class="earn-button" onclick="window.location.href=`{% url 'withdraw_request' %}`">
+                        <span style="font-weight: bold; color: #014162; font-size: 15px;">{{ amount }} tsh -</span>
+                        <span>Request withdraw</span>
+                    </button>
                 </div>
 
                 <button class="btn btn-accent" type="button" id="openModal2">

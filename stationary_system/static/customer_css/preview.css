@@ -16,12 +16,12 @@
 }
 
 .hero.hero-sm .hero-text h1 i {
-    font-size: 18px;
+    font-size: 15px;
     opacity: .9;
 }
 
 .hero.hero-sm .hero-text p {
-    font-size: 13px;
+    font-size: 12px;
 }
 
 /* ---------- Two-column layout ---------- */
@@ -88,7 +88,7 @@
 
 .preview-title {
     margin: 0;
-    font-size: 20px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: -0.01em;
     color: var(--text);
@@ -171,7 +171,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    font-size: 13.5px;
+    font-size: 12px;
     padding: 4px 0;
 }
 
@@ -186,7 +186,7 @@
 .preview-label i {
     width: 16px;
     color: var(--navy);
-    font-size: 13px;
+    font-size: 12px;
     text-align: center;
 }
 
@@ -219,7 +219,7 @@
 
 .pay-section p {
     margin: 0;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--navy-700);
     font-weight: 600;
     flex: 1;
@@ -241,7 +241,7 @@
     align-items: center;
     gap: 12px;
     color: #9a3412;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
 }
 
@@ -324,7 +324,7 @@
     border-radius: 12px;
     background: var(--accent-soft);
     color: var(--navy);
-    font-size: 20px;
+    font-size: 12px;
 }
 
 .file-card.processed .file-icon {
@@ -385,14 +385,14 @@
 }
 
 .empty > i {
-    font-size: 40px;
+    font-size: 12px;
     color: rgba(1, 65, 98, 0.15);
     margin-bottom: 4px;
 }
 
 .empty > p {
     margin: 0 0 8px;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--muted);
 }
 
@@ -436,7 +436,7 @@
     place-items: center;
     background: #fff;
     color: var(--text);
-    font-size: 24px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1;
     border-radius: 50%;
@@ -486,7 +486,7 @@
 
 .modal-content > p {
     margin: 0 0 18px;
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.5;
     color: var(--text);
 }
@@ -497,7 +497,7 @@
     border: 0;
     border-radius: 12px;
     font-weight: 700;
-    font-size: 13.5px;
+    font-size: 12px;
     cursor: pointer;
     transition: transform .2s var(--ease), box-shadow .2s var(--ease);
 }
@@ -520,7 +520,7 @@
     margin: 0 4px;
     border-radius: 12px;
     font-weight: 700;
-    font-size: 13.5px;
+    font-size: 12px;
     text-decoration: none;
 }
 
@@ -562,11 +562,11 @@ ul>li {
     }
 
     .hero.hero-sm .hero-text h1 {
-        font-size: 22px;
+        font-size: 15px;
     }
 
     .preview-title {
-        font-size: 22px;
+        font-size: 15px;
     }
 
     .file-cards {

@@ -7,6 +7,7 @@ from django.contrib.auth.decorators import login_required
 from stationary_system.models.accounts import Notification
 from stationary_system.models.activity import Activity, DocumentFormat
 from stationary_system.models.uploaded import UploadedFile
+from stationary_system.models.payments import CustomerEarns
 from django.urls import reverse  # Add this import
 from django.contrib import messages
 from django.utils import timezone
@@ -139,7 +140,7 @@ def process_activity(request, activity_id):
     # Validation: Allowed file types and max size
     # ----------------------------
     allowed_extensions = ['.pdf', '.png', '.jpg', '.jpeg', '.doc', '.docx']
-    max_file_size = 5 * 1024 * 1024  # 5MB in bytes
+    max_file_size = 20 * 1024 * 1024  # 20MB in bytes
 
     for file in files:
         name = file.name.lower()
@@ -151,7 +152,7 @@ def process_activity(request, activity_id):
         # Check size
         if file.size > max_file_size:
             return JsonResponse({'success': False,
-                                 'message': f'File "{file.name}" exceeds the 5MB size limit.'},
+                                 'message': f'File "{file.name}" exceeds the 20MB size limit.'},
                                 status=400)
 
     # ----------------------------
@@ -176,6 +177,16 @@ def process_activity(request, activity_id):
         activity=activity,
         message=f"Activity processing completed, visit {request.user.stationaryprofile.stationary_name} to get your document or can you download it in system"
     )
+
+    # Save customer earns
+    CustomerEarns.objects.create(
+        user=activity.user,
+        amount=5,
+        description="Activity submission",
+        activity=activity,
+        earn_at = timezone.now()
+    )
+    
 
     return JsonResponse({'success': True, 'message': 'Activity processed successfully!'})
 

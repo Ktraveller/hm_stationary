@@ -72,6 +72,7 @@ urlpatterns = [
     path('customer/payment/<str:activity>', c_dashboard.make_payment, name='payment'),
 
     path('customer/submit_payment/', payment.submit_payment, name='submit_payment'),
+    path('customer/withdraw_request/', c_dashboard.withdraw_request, name='withdraw_request'),
 
     path('customer/more-services/', c_dashboard.more_services, name='more_services'),
     path('customer/implementation/', c_dashboard.implementation, name='implementation'),
