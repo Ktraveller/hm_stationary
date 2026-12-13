@@ -128,7 +128,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     `/customer/preview-activity/${n.activity_id}/`;
             } else if (user_type === "stationary") {
                 window.location.href =
-                    `/stationary/preview_activity/${n.activity_id}/`;
+                    `/stationery/preview_activity/${n.activity_id}/`;
             }
         });
 
